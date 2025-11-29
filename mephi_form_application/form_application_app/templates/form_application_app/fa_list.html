@@ -1,0 +1,31 @@
+{% extends 'form_application_app/base.html' %}
+
+{% load static %}
+
+{% block title %}
+  Доступные тесты
+{% endblock title %}
+{% block content %}
+  <h1 class="mb-4">📋 Доступные Тесты</h1>
+  <div class="row">
+    {% for test in tests %}
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-primary">{{ test.title }}</h5>
+            <p class="card-text text-muted flex-grow-1">{{ test.description|truncatechars:100 }}</p>
+            <p class="card-text">
+              <small class="text-secondary">Автор: {{ test.author.username }}</small>
+            </p>
+            <a href="{% url 'form_application_app:take_fa' test.pk %}"
+               class="btn btn-success mt-3">Начать тестирование</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info" role="alert">Тесты пока не добавлены. Создайте их в панели администратора.</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock content %}

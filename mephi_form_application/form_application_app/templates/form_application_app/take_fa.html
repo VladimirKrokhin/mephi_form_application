@@ -1,0 +1,36 @@
+{% extends 'form_application_app/base.html' %}
+
+{% block title %}
+  Прохождение: {{ test.title }}
+{% endblock title %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="mb-4">📝 {{ test.title }}</h1>
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">Вопрос {{ current_number }} из {{ total_questions }}</div>
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+            <h4 class="mb-4">{{ question.text }}</h4>
+            <div class="list-group mb-4">
+              {% for option in question.options.all %}
+                <label class="list-group-item">
+                  <input class="form-check-input me-1"
+                         type="radio"
+                         name="option"
+                         value="{{ option.pk }}"
+                         required />
+                  {{ option.text }}
+                </label>
+              {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-success btn-lg w-100">
+              Далее <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock content %}

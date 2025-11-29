@@ -1,0 +1,55 @@
+{% extends 'form_application_app/base.html' %}
+
+{% block title %}
+  Результат: {{ test.title }}
+{% endblock title %}
+{% block content %}
+  {% with alert_class='success' %}
+    {% if result.percentage < 70 %}
+      {% with alert_class='warning' %}{% endwith %}
+    {% endif %}
+    <h1 class="mb-4">🎉 Результаты Теста: {{ test.title }}</h1>
+    <div class="alert alert-{{ alert_class }} mb-5 shadow-sm" role="alert">
+      <h4 class="alert-heading">Ваш результат</h4>
+      <p class="lead">Набрано баллов: {{ result.score }} из {{ result.total_questions }}</p>
+      <hr />
+      <h2 class="display-4">{{ result.percentage|floatformat:1 }}%</h2>
+      <p>Дата прохождения: {{ result.created_at|date:"d M Y H:i" }}</p>
+    </div>
+    <h2 class="mb-3">📊 Сводная Таблица Ответов</h2>
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Вопрос</th>
+            <th scope="col">Ваш Ответ</th>
+            <th scope="col" class="text-center">Верно?</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for answer in user_answers %}
+            {% with q=answer.question o=answer.selected_option %}
+              <tr class="table-{% if answer.is_correct %}success{% else %}danger{% endif %}">
+                <td>{{ forloop.counter }}</td>
+                <td>{{ q.text|truncatechars:80 }}</td>
+                <td>{{ o.text }}</td>
+                <td class="text-center">
+                  {% if answer.is_correct %}
+                    ✅ Верно
+                  {% else %}
+                    ❌ Неверно
+                  {% endif %}
+                </td>
+              </tr>
+            {% endwith %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4">
+      <a href="{% url 'form_application_app:fa_list' %}"
+         class="btn btn-primary btn-lg">Вернуться к списку тестов</a>
+    </div>
+  {% endwith %}
+{% endblock content %}

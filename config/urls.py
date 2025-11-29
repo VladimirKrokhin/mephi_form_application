@@ -13,14 +13,20 @@ urlpatterns = [
         TemplateView.as_view(template_name="pages/about.html"),
         name="about",
     ),
-    # Django Admin, use {% url 'admin:index' %}
+    # Django Admin, используй {% url 'admin:index' %}
     path(settings.ADMIN_URL, admin.site.urls),
-    # User management
+    # Управление пользователем
     path("users/", include("mephi_form_application.users.urls", namespace="users")),
     path("accounts/", include("allauth.urls")),
-    # Your stuff: custom urls includes go here
-    # ...
-    # Media files
+    # Мои представления
+    path(
+        "form_application/",
+        include(
+            "mephi_form_application.form_application_app.urls",
+            namespace="form_application_app",
+        ),
+    ),
+    # Медиа файлы
     *static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT),
 ]
 
