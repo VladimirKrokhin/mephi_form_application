@@ -1,4 +1,4 @@
-{% load static i18n compress %}
+{% load static i18n compress group_filters %}
 
 <!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}
@@ -77,6 +77,8 @@
                     <li class="nav-item">
                       <a class="nav-link" href="{% url 'admin:index' %}">Панель администратора</a>
                     </li>
+                  {% endif %}
+                  {% if user|has_group:'TestCreators' %}
                     <li class="nav-item">
                       <a class="nav-link"
                          href="{% url 'admin:form_application_app_test_add' %}">Создать тест</a>

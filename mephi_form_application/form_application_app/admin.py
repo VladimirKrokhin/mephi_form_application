@@ -66,6 +66,29 @@ class TestAdmin(NestedModelAdmin):
     def questions_count(self, obj):
         return obj.questions.count()
 
+    # Ограничиваем создание тестов только пользователями из группы "TestCreators"
+    def has_add_permission(self, request):
+        return bool(request.user.groups.filter(name="TestCreators").exists())
+
+    # Ограничиваем изменение только своих тестов (кроме superuser)
+    def has_change_permission(self, request, obj=None):
+        if obj and obj.author != request.user and not request.user.is_superuser:
+            return False
+        return super().has_change_permission(request, obj)
+
+    # Ограничиваем удаление только своих тестов (кроме superuser)
+    def has_delete_permission(self, request, obj=None):
+        if obj and obj.author != request.user and not request.user.is_superuser:
+            return False
+        return super().has_delete_permission(request, obj)
+
+    # Ограничиваем просмотр только своими тестами (кроме superuser)
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        if request.user.is_superuser:
+            return qs
+        return qs.filter(author=request.user)
+
 
 # --- Настройка просмотра результатов (Результативная часть) ---
 
