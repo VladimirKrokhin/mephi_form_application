@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+  Мои Результаты
+{% endblock title %}
+{% block content %}
+  <h1 class="mb-4">Мои Результаты Тестирования</h1>
+  <div class="row">
+    {% for result in results %}
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-primary">{{ result.test.title }}</h5>
+            <p class="card-text">
+              <strong>Баллы:</strong> {{ result.score }} / {{ result.total_questions }}
+              <br />
+              <strong>Процент:</strong> {{ result.percentage|floatformat:1 }}%
+              <br />
+              <strong>Дата:</strong> {{ result.created_at|date:"d M Y H:i" }}
+            </p>
+            <a href="{% url 'form_application_app:my_result_detail' result.pk %}"
+               class="btn btn-primary mt-3">Посмотреть детали</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info" role="alert">
+          Вы еще не проходили тесты. <a href="{% url 'form_application_app:fa_list' %}">Перейти к списку тестов</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock content %}

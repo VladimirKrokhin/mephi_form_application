@@ -1,5 +1,17 @@
 # MEPhI Form Application
 
+## Курсовая работа
+
+### Краткое наименование
+
+Разработка WEB – сервиса «Система тестирования»
+
+### Задание
+
+Разработка системы тестирования. Система предусматривает хранение тестов и ответов в БД. При прохождении, клиент должен по шагам проходить тесты, в конце – сводная таблица, и сохранение результатов в БД.
+
+## sd
+
 MEPhI Form Application Project is a simple app made for easy form application (for educational purposes)
 
 [![Built with Cookiecutter Django](https://img.shields.io/badge/built%20with-Cookiecutter%20Django-ff69b4.svg?logo=cookiecutter)](https://github.com/cookiecutter/cookiecutter-django/)

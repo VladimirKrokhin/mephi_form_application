@@ -1,4 +1,4 @@
-{% extends 'form_application_app/base.html' %}
+{% extends 'base.html' %}
 
 {% load static %}
 
@@ -6,7 +6,7 @@
   Доступные тесты
 {% endblock title %}
 {% block content %}
-  <h1 class="mb-4">📋 Доступные Тесты</h1>
+  <h1 class="mb-4">Доступные Тесты</h1>
   <div class="row">
     {% for test in tests %}
       <div class="col-md-6 col-lg-4 mb-4">

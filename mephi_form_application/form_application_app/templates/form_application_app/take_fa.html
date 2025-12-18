@@ -1,4 +1,4 @@
-{% extends 'form_application_app/base.html' %}
+{% extends 'base.html' %}
 
 {% block title %}
   Прохождение: {{ test.title }}
@@ -6,7 +6,7 @@
 {% block content %}
   <div class="row justify-content-center">
     <div class="col-lg-8">
-      <h1 class="mb-4">📝 {{ test.title }}</h1>
+      <h1 class="mb-4">{{ test.title }}</h1>
       <div class="card shadow">
         <div class="card-header bg-primary text-white">Вопрос {{ current_number }} из {{ total_questions }}</div>
         <div class="card-body">

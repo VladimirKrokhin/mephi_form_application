@@ -174,3 +174,32 @@ def fa_result(request, pk):
     }
 
     return render(request, "form_application_app/fa_result.html", context)
+
+
+# --- Мои результаты ---
+
+
+@login_required
+def my_results(request):
+    """Отображает список всех результатов пользователя."""
+    results = (
+        TestResult.objects.filter(respondent=request.user)
+        .select_related("test")
+        .order_by("-created_at")
+    )
+    return render(request, "form_application_app/my_results.html", {"results": results})
+
+
+@login_required
+def my_result_detail(request, pk):
+    """Отображает детали конкретного результата пользователя."""
+    result = get_object_or_404(TestResult, pk=pk, respondent=request.user)
+    user_answers = result.user_answers.select_related(
+        "question",
+        "selected_option",
+    ).all()
+    context = {
+        "result": result,
+        "user_answers": user_answers,
+    }
+    return render(request, "form_application_app/my_result_detail.html", context)

@@ -1,4 +1,4 @@
-{% extends 'form_application_app/base.html' %}
+{% extends 'base.html' %}
 
 {% block title %}
   Результат: {{ test.title }}
@@ -8,7 +8,7 @@
     {% if result.percentage < 70 %}
       {% with alert_class='warning' %}{% endwith %}
     {% endif %}
-    <h1 class="mb-4">🎉 Результаты Теста: {{ test.title }}</h1>
+    <h1 class="mb-4">Результаты Теста: {{ test.title }}</h1>
     <div class="alert alert-{{ alert_class }} mb-5 shadow-sm" role="alert">
       <h4 class="alert-heading">Ваш результат</h4>
       <p class="lead">Набрано баллов: {{ result.score }} из {{ result.total_questions }}</p>
@@ -16,7 +16,7 @@
       <h2 class="display-4">{{ result.percentage|floatformat:1 }}%</h2>
       <p>Дата прохождения: {{ result.created_at|date:"d M Y H:i" }}</p>
     </div>
-    <h2 class="mb-3">📊 Сводная Таблица Ответов</h2>
+    <h2 class="mb-3">Сводная Таблица Ответов</h2>
     <div class="table-responsive">
       <table class="table table-bordered table-striped align-middle">
         <thead class="table-dark">
@@ -36,9 +36,9 @@
                 <td>{{ o.text }}</td>
                 <td class="text-center">
                   {% if answer.is_correct %}
-                    ✅ Верно
+                    Верно
                   {% else %}
-                    ❌ Неверно
+                    Неверно
                   {% endif %}
                 </td>
               </tr>
