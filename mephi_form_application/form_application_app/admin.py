@@ -1,4 +1,7 @@
 from django.contrib import admin
+from nested_admin.nested import NestedModelAdmin
+from nested_admin.nested import NestedStackedInline
+from nested_admin.nested import NestedTabularInline
 
 from .models import Question
 from .models import QuestionOption
@@ -10,7 +13,7 @@ from .models import UserAnswer
 
 
 # Варианты ответа (QuestionOption) внутри Вопроса (Question)
-class QuestionOptionInline(admin.TabularInline):
+class QuestionOptionInline(NestedTabularInline):
     """Отображает варианты ответа в табличном виде."""
 
     model = QuestionOption
@@ -21,7 +24,7 @@ class QuestionOptionInline(admin.TabularInline):
 
 
 # Вопросы (Question) внутри Теста (Test)
-class QuestionInline(admin.StackedInline):
+class QuestionInline(NestedStackedInline):
     """Отображает вопросы в блочном виде."""
 
     model = Question
@@ -32,7 +35,7 @@ class QuestionInline(admin.StackedInline):
 
 
 @admin.register(Test)
-class TestAdmin(admin.ModelAdmin):
+class TestAdmin(NestedModelAdmin):
     """Настройка админки для модели Test."""
 
     list_display = ("title", "author", "created_at", "questions_count")

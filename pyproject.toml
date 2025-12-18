@@ -171,6 +171,7 @@ dependencies = [
     "django-crispy-forms==2.5",
     "django-environ==0.12.0",
     "django-model-utils==5.0.0",
+    "django-nested-admin>=4.1.6",
     "django-redis==6.0.0",
     "gunicorn==23.0.0",
     "hiredis==3.3.0",

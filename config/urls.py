@@ -28,6 +28,7 @@ urlpatterns = [
     ),
     # Медиа файлы
     *static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT),
+    path("_nested_admin/", include("nested_admin.urls")),
 ]
 
 
